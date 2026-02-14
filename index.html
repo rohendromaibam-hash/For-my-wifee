@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valentine’s Journey for Sally 🐱💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #ffd6e8);
+            text-align: center;
+            overflow: hidden;
+        }
+        .page {
+            display: none;
+            height: 100vh;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+        .page.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #ff4d88;
+        }
+        h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        p {
+            font-size: 1.3em;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .cats {
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+        button {
+            padding: 12px 28px;
+            font-size: 1.1em;
+            background: white;
+            color: #ff4d88;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #ffe6eb;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .heart {
+            position: absolute;
+            color: white;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page active">
+    <h1>Happy Valentine's Day 💖</h1>
+    <h2>To My Cute Princess Sally 🐱👑</h2>
+    <div class="cats">🐱💗🐱</div>
+    <p>
+        My love, today is a special day, and I want to take you on a journey of my heart.
+    </p>
+    <button onclick="nextPage()">Next 💕</button>
+</div>
+
+<div class="page">
+    <h1>You Are My Sunshine ☀️</h1>
+    <h2>Princess Sally 🌸</h2>
+    <div class="cats">🐱🌹🐱</div>
+    <p>
+        Every second, every day, you brighten my life like the sun.  
+        I can't imagine a world without your smile.
+    </p>
+    <button onclick="nextPage()">Next 🌷</button>
+</div>
+
+<div class="page">
+    <h1>Forever by Your Side 💍</h1>
+    <h2>Always with You 🐾</h2>
+    <div class="cats">🐱💖🐱</div>
+    <p>
+        I promise to walk beside you, through every storm,  
+        every laugh, every tear, every dream we share.
+    </p>
+    <button onclick="nextPage()">Next 🥰</button>
+</div>
+
+<div class="page">
+    <h1>I Choose You, Every Day 🐱💞</h1>
+    <h2>My One and Only Sally 💖</h2>
+    <div class="cats">🐱💍🐱</div>
+    <p>
+        No matter where life takes us, I will always choose you.  
+        You are my heart, my dream, my forever love.
+    </p>
+    <button onclick="nextPage()">Next 🌟</button>
+</div>
+
+<div class="page">
+    <h1>Will You Stay Mine Forever? 💍</h1>
+    <h2>My Cute Princess Sally 🐾</h2>
+    <div class="cats">🐱💖🐱</div>
+    <p>
+        Sally, will you stay mine forever?  
+        I promise, every second, I will love you, stay with you, and cherish you always.
+    </p>
+    <button onclick="yesClicked()">Yes 😻💖</button>
+    <button onclick="noClicked()" class="no">No 😼</button>
+    <p id="response" style="margin-top:20px; font-weight:bold;"></p>
+</div>
+
+<script>
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.page');
+
+    function nextPage() {
+        pages[currentPage].classList.remove('active');
+        currentPage++;
+        if (currentPage < pages.length) {
+            pages[currentPage].classList.add('active');
+        }
+    }
+
+    function yesClicked() {
+        document.getElementById("response").innerHTML =
+            "YAYYY 😭💖 You are mine forever, Princess Sally! I promise endless love 💍";
+    }
+
+    function noClicked() {
+        document.getElementById("response").innerHTML =
+            "😿 Oh no, I’ll still love you forever, even if you need time... Always here 💕";
+    }
+
+    // Floating hearts
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        document.body.appendChild(heart);
+    }
+</script>
+
+</body>
+</html>
